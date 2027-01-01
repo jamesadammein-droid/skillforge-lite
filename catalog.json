@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "name": "skillforge-lite",
+  "title": "Skillforge Lite",
+  "description": "Public, MIT-only distilled edition of Skillforge: 16 original agent skills in four categories, with a router, category bundles, catalog, validator, tests, and discovery tools.",
+  "updated": "2027-01-01",
+  "router": "router/SKILL.md",
+  "categories": [
+    {
+      "id": "web-quality",
+      "title": "Web Quality",
+      "description": "Accessibility audits, performance budgets, SEO metadata, and frontend test strategy for web pages and apps.",
+      "bundle": "bundles/web-quality/SKILL.md"
+    },
+    {
+      "id": "engineering",
+      "title": "Engineering",
+      "description": "Code review, debugging, TDD, planning and execution workflows, architecture and domain modeling, Git hygiene, API design, security, migrations, and dependency upgrades.",
+      "bundle": "bundles/engineering/SKILL.md"
+    },
+    {
+      "id": "writing",
+      "title": "Writing",
+      "description": "Technical documentation, project READMEs, interface microcopy, agent-facing docs, handoff notes, and explanations.",
+      "bundle": "bundles/writing/SKILL.md"
+    },
+    {
+      "id": "product",
+      "title": "Product",
+      "description": "Specs, requirements, acceptance criteria, relentless plan grilling, questionnaires, and issue triage.",
+      "bundle": "bundles/product/SKILL.md"
+    }
+  ],
+  "skills": [
+    {
+      "name": "accessibility-audit",
+      "category": "web-quality",
+      "path": "skills/web-quality/accessibility-audit",
+      "entrypoint": "skills/web-quality/accessibility-audit/SKILL.md",
+      "source": "original",
+      "status": "active",
+      "license": "MIT",
+      "license_status": "verified",
+      "license_evidence": "MIT LICENSE file in the skill directory; original text authored for Skillforge.",
+      "attribution": {
+        "author": "jamesadammein-droid (Skillforge)",
+        "url": "https://github.com/jamesadammein-droid/skillforge-lite",
+        "note": "Original skill authored for Skillforge; MIT-licensed."
+      }
+    },
+    {
+      "name": "web-performance-budget",
+      "category": "web-quality",
+      "path": "skills/web-quality/web-performance-budget",
+      "entrypoint": "skills/web-quality/web-performance-budget/SKILL.md",
+      "source": "original",
+      "status": "active",
+      "license": "MIT",
+      "license_status": "verified",
+      "license_evidence": "MIT LICENSE file in the skill directory; original text authored for Skillforge.",
+      "attribution": {
+        "author": "jamesadammein-droid (Skillforge)",
+        "url": "https://github.com/jamesadammein-droid/skillforge-lite",
+        "note": "Original skill authored for Skillforge; MIT-licensed."
+      }
+    },
+    {
+      "name": "seo-metadata",
+      "category": "web-quality",
+      "path": "skills/web-quality/seo-metadata",
+      "entrypoint": "skills/web-quality/seo-metadata/SKILL.md",
+      "source": "original",
+      "status": "active",
+      "license": "MIT",
+      "license_status": "verified",
+      "license_evidence": "MIT LICENSE file in the skill directory; original text authored for Skillforge.",
+      "attribution": {
+        "author": "jamesadammein-droid (Skillforge)",
+        "url": "https://github.com/jamesadammein-droid/skillforge-lite",
+        "note": "Original skill authored for Skillforge; MIT-licensed."
+      }
+    },
+    {
+      "name": "frontend-testing",
+      "category": "web-quality",
+      "path": "skills/web-quality/frontend-testing",
+      "entrypoint": "skills/web-quality/frontend-testing/SKILL.md",
+      "source": "original",
+      "status": "active",
+      "license": "MIT",
+      "license_status": "verified",
+      "license_evidence": "MIT LICENSE file in the skill directory; original text authored for Skillforge.",
+      "attribution": {
+        "author": "jamesadammein-droid (Skillforge)",
+        "url": "https://github.com/jamesadammein-droid/skillforge-lite",
+        "note": "Original skill authored for Skillforge; MIT-licensed."
+      }
+    },
+    {
+      "name": "code-review-checklist",
+      "category": "engineering",
+      "path": "skills/engineering/code-review-checklist",
+      "entrypoint": "skills/engineering/code-review-checklist/SKILL.md",
+      "source": "original",
+      "status": "active",
+      "license": "MIT",
+      "license_status": "verified",
+      "license_evidence": "MIT LICENSE file in the skill directory; original text authored for Skillforge.",
+      "attribution": {
+        "author": "jamesadammein-droid (Skillforge)",
+        "url": "https://github.com/jamesadammein-droid/skillforge-lite",
+        "note": "Original skill authored for Skillforge; MIT-licensed."
+      }
+    },
+    {
+      "name": "debugging-playbook",
+      "category": "engineering",
+      "path": "skills/engineering/debugging-playbook",
+      "entrypoint": "skills/engineering/debugging-playbook/SKILL.md",
+      "source": "original",
+      "status": "active",
+      "license": "MIT",
+      "license_status": "verified",
+      "license_evidence": "MIT LICENSE file in the skill directory; original text authored for Skillforge.",
+      "attribution": {
+        "author": "jamesadammein-droid (Skillforge)",
+        "url": "https://github.com/jamesadammein-droid/skillforge-lite",
+        "note": "Original skill authored for Skillforge; MIT-licensed."
+      }
+    },
+    {
+      "name": "git-hygiene",
+      "category": "engineering",
+      "path": "skills/engineering/git-hygiene",
+      "entrypoint": "skills/engineering/git-hygiene/SKILL.md",
+      "source": "original",
+      "status": "active",
+      "license": "MIT",
+      "license_status": "verified",
+      "license_evidence": "MIT LICENSE file in the skill directory; original text authored for Skillforge.",
+      "attribution": {
+        "author": "jamesadammein-droid (Skillforge)",
+        "url": "https://github.com/jamesadammein-droid/skillforge-lite",
+        "note": "Original skill authored for Skillforge; MIT-licensed."
+      }
+    },
+    {
+      "name": "api-design-review",
+      "category": "engineering",
+      "path": "skills/engineering/api-design-review",
+      "entrypoint": "skills/engineering/api-design-review/SKILL.md",
+      "source": "original",
+      "status": "active",
+      "license": "MIT",
+      "license_status": "verified",
+      "license_evidence": "MIT LICENSE file in the skill directory; original text authored for Skillforge.",
+      "attribution": {
+        "author": "jamesadammein-droid (Skillforge)",
+        "url": "https://github.com/jamesadammein-droid/skillforge-lite",
+        "note": "Original skill authored for Skillforge; MIT-licensed."
+      }
+    },
+    {
+      "name": "security-basics-review",
+      "category": "engineering",
+      "path": "skills/engineering/security-basics-review",
+      "entrypoint": "skills/engineering/security-basics-review/SKILL.md",
+      "source": "original",
+      "status": "active",
+      "license": "MIT",
+      "license_status": "verified",
+      "license_evidence": "MIT LICENSE file in the skill directory; original text authored for Skillforge.",
+      "attribution": {
+        "author": "jamesadammein-droid (Skillforge)",
+        "url": "https://github.com/jamesadammein-droid/skillforge-lite",
+        "note": "Original skill authored for Skillforge; MIT-licensed."
+      }
+    },
+    {
+      "name": "db-migration-safety",
+      "category": "engineering",
+      "path": "skills/engineering/db-migration-safety",
+      "entrypoint": "skills/engineering/db-migration-safety/SKILL.md",
+      "source": "original",
+      "status": "active",
+      "license": "MIT",
+      "license_status": "verified",
+      "license_evidence": "MIT LICENSE file in the skill directory; original text authored for Skillforge.",
+      "attribution": {
+        "author": "jamesadammein-droid (Skillforge)",
+        "url": "https://github.com/jamesadammein-droid/skillforge-lite",
+        "note": "Original skill authored for Skillforge; MIT-licensed."
+      }
+    },
+    {
+      "name": "dependency-upgrade",
+      "category": "engineering",
+      "path": "skills/engineering/dependency-upgrade",
+      "entrypoint": "skills/engineering/dependency-upgrade/SKILL.md",
+      "source": "original",
+      "status": "active",
+      "license": "MIT",
+      "license_status": "verified",
+      "license_evidence": "MIT LICENSE file in the skill directory; original text authored for Skillforge.",
+      "attribution": {
+        "author": "jamesadammein-droid (Skillforge)",
+        "url": "https://github.com/jamesadammein-droid/skillforge-lite",
+        "note": "Original skill authored for Skillforge; MIT-licensed."
+      }
+    },
+    {
+      "name": "technical-writing",
+      "category": "writing",
+      "path": "skills/writing/technical-writing",
+      "entrypoint": "skills/writing/technical-writing/SKILL.md",
+      "source": "original",
+      "status": "active",
+      "license": "MIT",
+      "license_status": "verified",
+      "license_evidence": "MIT LICENSE file in the skill directory; original text authored for Skillforge.",
+      "attribution": {
+        "author": "jamesadammein-droid (Skillforge)",
+        "url": "https://github.com/jamesadammein-droid/skillforge-lite",
+        "note": "Original skill authored for Skillforge; MIT-licensed."
+      }
+    },
+    {
+      "name": "readme-craft",
+      "category": "writing",
+      "path": "skills/writing/readme-craft",
+      "entrypoint": "skills/writing/readme-craft/SKILL.md",
+      "source": "original",
+      "status": "active",
+      "license": "MIT",
+      "license_status": "verified",
+      "license_evidence": "MIT LICENSE file in the skill directory; original text authored for Skillforge.",
+      "attribution": {
+        "author": "jamesadammein-droid (Skillforge)",
+        "url": "https://github.com/jamesadammein-droid/skillforge-lite",
+        "note": "Original skill authored for Skillforge; MIT-licensed."
+      }
+    },
+    {
+      "name": "ux-microcopy",
+      "category": "writing",
+      "path": "skills/writing/ux-microcopy",
+      "entrypoint": "skills/writing/ux-microcopy/SKILL.md",
+      "source": "original",
+      "status": "active",
+      "license": "MIT",
+      "license_status": "verified",
+      "license_evidence": "MIT LICENSE file in the skill directory; original text authored for Skillforge.",
+      "attribution": {
+        "author": "jamesadammein-droid (Skillforge)",
+        "url": "https://github.com/jamesadammein-droid/skillforge-lite",
+        "note": "Original skill authored for Skillforge; MIT-licensed."
+      }
+    },
+    {
+      "name": "spec-writing",
+      "category": "product",
+      "path": "skills/product/spec-writing",
+      "entrypoint": "skills/product/spec-writing/SKILL.md",
+      "source": "original",
+      "status": "active",
+      "license": "MIT",
+      "license_status": "verified",
+      "license_evidence": "MIT LICENSE file in the skill directory; original text authored for Skillforge.",
+      "attribution": {
+        "author": "jamesadammein-droid (Skillforge)",
+        "url": "https://github.com/jamesadammein-droid/skillforge-lite",
+        "note": "Original skill authored for Skillforge; MIT-licensed."
+      }
+    },
+    {
+      "name": "issue-triage",
+      "category": "product",
+      "path": "skills/product/issue-triage",
+      "entrypoint": "skills/product/issue-triage/SKILL.md",
+      "source": "original",
+      "status": "active",
+      "license": "MIT",
+      "license_status": "verified",
+      "license_evidence": "MIT LICENSE file in the skill directory; original text authored for Skillforge.",
+      "attribution": {
+        "author": "jamesadammein-droid (Skillforge)",
+        "url": "https://github.com/jamesadammein-droid/skillforge-lite",
+        "note": "Original skill authored for Skillforge; MIT-licensed."
+      }
+    }
+  ]
+}

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Skillforge Lite catalog</title>
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --ink: #1b1c1a;
+      --muted: #5d5f59;
+      --line: #dcdad2;
+      --line-strong: #c4c2b8;
+      --accent: #1d5c48;
+      --accent-ink: #ffffff;
+      --ok-bg: #e2f1e8;
+      --ok-ink: #14513a;
+      --warn-bg: #f8edd5;
+      --warn-ink: #6b4c0c;
+      --bad-bg: #f6e0dc;
+      --bad-ink: #7a2a1e;
+      --orig-bg: #dcebf5;
+      --orig-ink: #1c4d6b;
+      --tp-bg: #eae9e4;
+      --tp-ink: #45463f;
+      --radius: 10px;
+      --shadow: 0 1px 2px rgba(20, 22, 18, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131411;
+        --surface: #1c1e1a;
+        --ink: #ecebe4;
+        --muted: #a6a79d;
+        --line: #2f322b;
+        --line-strong: #454941;
+        --accent: #8fd3b5;
+        --accent-ink: #0f1a14;
+        --ok-bg: #17362a;
+        --ok-ink: #a9e5c7;
+        --warn-bg: #3a2f17;
+        --warn-ink: #f0d090;
+        --bad-bg: #3d211c;
+        --bad-ink: #f0b0a3;
+        --orig-bg: #1b3344;
+        --orig-ink: #b4daf1;
+        --tp-bg: #2c2f29;
+        --tp-ink: #cbccc2;
+        --shadow: none;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    a { color: var(--accent); text-underline-offset: 2px; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+    .wrap { width: min(1180px, 100% - 2.5rem); margin: 0 auto; }
+    .hero { padding: 3rem 0 1.5rem; }
+    .eyebrow {
+      margin: 0 0 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    h1 { margin: 0 0 0.6rem; font-size: clamp(1.9rem, 4vw, 2.7rem); line-height: 1.1; letter-spacing: -0.02em; }
+    .lede { margin: 0 0 1.2rem; max-width: 68ch; color: var(--muted); font-size: 1.02rem; }
+    .stats { display: flex; flex-wrap: wrap; gap: 0.5rem 0.75rem; padding: 0; margin: 0; list-style: none; }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0.28rem 0.75rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .stat strong { color: var(--ink); font-weight: 650; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 0.85rem;
+      padding: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin: 1.25rem 0 0.85rem;
+    }
+    .field { display: flex; flex-direction: column; gap: 0.3rem; min-width: 10rem; }
+    .field.grow { flex: 1 1 16rem; }
+    .field label { font-size: 0.78rem; font-weight: 650; color: var(--muted); }
+    input[type="search"], select {
+      font: inherit;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      padding: 0.52rem 0.65rem;
+      min-height: 2.55rem;
+    }
+    input[type="search"] { width: 100%; }
+    button {
+      font: inherit;
+      font-weight: 600;
+      color: var(--accent-ink);
+      background: var(--accent);
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 0.52rem 0.95rem;
+      min-height: 2.55rem;
+      cursor: pointer;
+    }
+    .results { margin: 0 0 1.6rem; color: var(--muted); font-size: 0.9rem; }
+    .category { margin: 0 0 2.4rem; }
+    .category-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.4rem 1.2rem;
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1rem;
+    }
+    .category-head h2 { margin: 0 0 0.2rem; font-size: 1.35rem; letter-spacing: -0.01em; }
+    .category-head .count { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+    .category-head p { margin: 0; color: var(--muted); max-width: 70ch; font-size: 0.94rem; }
+    .bundle-link { font-size: 0.84rem; white-space: nowrap; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1rem 1.05rem;
+      box-shadow: var(--shadow);
+    }
+    .card-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.45rem; }
+    .card h3 { margin: 0; font-size: 1.08rem; line-height: 1.25; word-break: break-word; }
+    .card h3 a { color: var(--ink); text-decoration: none; }
+    .card h3 a:hover { color: var(--accent); text-decoration: underline; }
+    .badges { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 0.12rem 0.55rem;
+      font-size: 0.74rem;
+      font-weight: 650;
+      line-height: 1.5;
+      white-space: nowrap;
+    }
+    .source-original { background: var(--orig-bg); color: var(--orig-ink); }
+    .source-third-party { background: var(--tp-bg); color: var(--tp-ink); }
+    .license-verified { background: var(--ok-bg); color: var(--ok-ink); }
+    .license-declared { background: var(--warn-bg); color: var(--warn-ink); }
+    .license-unknown { background: var(--bad-bg); color: var(--bad-ink); }
+    .badge.status { background: var(--warn-bg); color: var(--warn-ink); }
+    .description { margin: 0; font-size: 0.93rem; }
+    .meta { margin: 0; font-size: 0.8rem; color: var(--muted); }
+    .meta strong { color: var(--ink); font-weight: 600; }
+    .attribution-note, .evidence { margin: 0; font-size: 0.8rem; color: var(--muted); }
+    .evidence { border-left: 2px solid var(--line-strong); padding-left: 0.55rem; }
+    .paths { margin: auto 0 0; padding-top: 0.35rem; font-size: 0.8rem; word-break: break-word; }
+    .notes { font-size: 0.8rem; color: var(--muted); }
+    .notes summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+    .notes ul { margin: 0.35rem 0 0; padding-left: 1.1rem; }
+    .muted { color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 1.4rem 0 2.2rem; color: var(--muted); font-size: 0.84rem; }
+    [hidden] { display: none !important; }
+    @media (max-width: 560px) {
+      .wrap { width: min(1180px, 100% - 1.5rem); }
+      .hero { padding-top: 2rem; }
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Skillforge</p>
+      <h1>Skill catalog</h1>
+      <p class="lede">16 skills in 4 categories — 16 original MIT, 0 imported third-party. Search or filter the catalog, then open a skill&#x27;s SKILL.md or its category bundle.</p>
+      <ul class="stats" aria-label="Catalog statistics">
+        <li class="stat"><strong>16</strong> skills</li>
+        <li class="stat"><strong>4</strong> categories</li>
+        <li class="stat"><strong>16</strong> original MIT</li>
+        <li class="stat"><strong>0</strong> third-party</li>
+        <li class="stat"><strong>16</strong> verified licenses</li>
+        <li class="stat"><strong>0</strong> declared</li>
+        <li class="stat"><strong>0</strong> unverified</li>
+      </ul>
+    </header>
+
+    <section class="controls" aria-label="Search and filters">
+      <div class="field grow">
+        <label for="search">Search skills</label>
+        <input id="search" type="search" placeholder="e.g. accessibility, migration, microcopy" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="category-filter">Category</label>
+        <select id="category-filter">
+          <option value="">All categories</option>
+          <option value="web-quality">Web Quality</option><option value="engineering">Engineering</option><option value="writing">Writing</option><option value="product">Product</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="source-filter">Source</label>
+        <select id="source-filter">
+          <option value="">All sources</option>
+          <option value="original">original</option>
+          <option value="third-party">third-party</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="license-filter">License status</label>
+        <select id="license-filter">
+          <option value="">All license statuses</option>
+          <option value="verified">verified</option>
+          <option value="declared">declared</option>
+          <option value="unknown">unverified</option>
+        </select>
+      </div>
+      <button id="reset" type="button">Reset</button>
+    </section>
+    <p class="results" id="result-count" role="status" aria-live="polite">Showing 16 of 16 skills</p>
+
+    <main id="catalog">
+    <section class="category" data-category-section="web-quality">
+      <div class="category-head">
+        <div>
+          <h2>Web Quality <span class="count">· 4 skills</span></h2>
+          <p>Accessibility audits, performance budgets, SEO metadata, and frontend test strategy for web pages and apps.</p>
+        </div>
+        <a class="bundle-link" href="../bundles/web-quality/SKILL.md">bundles/web-quality/SKILL.md</a>
+      </div>
+      <div class="grid">
+      <article class="card" data-category="web-quality" data-source="original" data-license="verified" data-status="active" data-search="accessibility-audit audit a web page, component, or flow against wcag 2.2 aa. run automated checks first, then manually verify keyboard access, focus order, screen-reader names, contrast, forms, motion, and target size. use when reviewing ui code or a live page for accessibility and producing a prioritized, file-referenced findings report. web-quality web quality accessibility audits, performance budgets, seo metadata, and frontend test strategy for web pages and apps. original active mit verified mit license file in the skill directory; original text authored for skillforge. jamesadammein-droid (skillforge) original skill authored for skillforge; mit-licensed. https://github.com/jamesadammein-droid/skillforge-lite">
+        <div class="card-top">
+          <h3><a href="../skills/web-quality/accessibility-audit/SKILL.md">accessibility-audit</a></h3>
+          <div class="badges"><span class="badge source-original">original</span><span class="badge license-verified">MIT</span></div>
+        </div>
+        <p class="description">Audit a web page, component, or flow against WCAG 2.2 AA. Run automated checks first, then manually verify keyboard access, focus order, screen-reader names, contrast, forms, motion, and target size. Use when reviewing UI code or a live page for accessibility and producing a prioritized, file-referenced findings report.</p>
+        <p class="meta"><span><strong>Category:</strong> Web Quality</span> · <span><strong>Author:</strong> <a href="https://github.com/jamesadammein-droid/skillforge-lite" rel="noopener noreferrer">jamesadammein-droid (Skillforge)</a></span> · <span><strong>License:</strong> MIT (verified)</span></p>
+        <p class="attribution-note">Original skill authored for Skillforge; MIT-licensed.</p>
+        <p class="evidence"><strong>License evidence:</strong> MIT LICENSE file in the skill directory; original text authored for Skillforge.</p>
+        
+        <p class="paths"><a href="../skills/web-quality/accessibility-audit/SKILL.md">skills/web-quality/accessibility-audit/SKILL.md</a></p>
+      </article>
+      <article class="card" data-category="web-quality" data-source="original" data-license="verified" data-status="active" data-search="web-performance-budget set measurable web performance budgets and make a page meet them. use when a site feels slow, core web vitals need improvement, or a release needs a performance gate — covering lcp, inp, cls, javascript weight, fonts, images, caching, third parties, and before/after measurement. web-quality web quality accessibility audits, performance budgets, seo metadata, and frontend test strategy for web pages and apps. original active mit verified mit license file in the skill directory; original text authored for skillforge. jamesadammein-droid (skillforge) original skill authored for skillforge; mit-licensed. https://github.com/jamesadammein-droid/skillforge-lite">
+        <div class="card-top">
+          <h3><a href="../skills/web-quality/web-performance-budget/SKILL.md">web-performance-budget</a></h3>
+          <div class="badges"><span class="badge source-original">original</span><span class="badge license-verified">MIT</span></div>
+        </div>
+        <p class="description">Set measurable web performance budgets and make a page meet them. Use when a site feels slow, Core Web Vitals need improvement, or a release needs a performance gate — covering LCP, INP, CLS, JavaScript weight, fonts, images, caching, third parties, and before/after measurement.</p>
+        <p class="meta"><span><strong>Category:</strong> Web Quality</span> · <span><strong>Author:</strong> <a href="https://github.com/jamesadammein-droid/skillforge-lite" rel="noopener noreferrer">jamesadammein-droid (Skillforge)</a></span> · <span><strong>License:</strong> MIT (verified)</span></p>
+        <p class="attribution-note">Original skill authored for Skillforge; MIT-licensed.</p>
+        <p class="evidence"><strong>License evidence:</strong> MIT LICENSE file in the skill directory; original text authored for Skillforge.</p>
+        
+        <p class="paths"><a href="../skills/web-quality/web-performance-budget/SKILL.md">skills/web-quality/web-performance-budget/SKILL.md</a></p>
+      </article>
+      <article class="card" data-category="web-quality" data-source="original" data-license="verified" data-status="active" data-search="seo-metadata write and audit the on-page seo and metadata for a page or site — unique titles and meta descriptions, canonical urls, robots directives, open graph and twitter cards, json-ld structured data, sitemap and robots.txt, headings, internal links, and hreflang. use when launching, revising, or reviewing pages for search and link previews. web-quality web quality accessibility audits, performance budgets, seo metadata, and frontend test strategy for web pages and apps. original active mit verified mit license file in the skill directory; original text authored for skillforge. jamesadammein-droid (skillforge) original skill authored for skillforge; mit-licensed. https://github.com/jamesadammein-droid/skillforge-lite">
+        <div class="card-top">
+          <h3><a href="../skills/web-quality/seo-metadata/SKILL.md">seo-metadata</a></h3>
+          <div class="badges"><span class="badge source-original">original</span><span class="badge license-verified">MIT</span></div>
+        </div>
+        <p class="description">Write and audit the on-page SEO and metadata for a page or site — unique titles and meta descriptions, canonical URLs, robots directives, Open Graph and Twitter cards, JSON-LD structured data, sitemap and robots.txt, headings, internal links, and hreflang. Use when launching, revising, or reviewing pages for search and link previews.</p>
+        <p class="meta"><span><strong>Category:</strong> Web Quality</span> · <span><strong>Author:</strong> <a href="https://github.com/jamesadammein-droid/skillforge-lite" rel="noopener noreferrer">jamesadammein-droid (Skillforge)</a></span> · <span><strong>License:</strong> MIT (verified)</span></p>
+        <p class="attribution-note">Original skill authored for Skillforge; MIT-licensed.</p>
+        <p class="evidence"><strong>License evidence:</strong> MIT LICENSE file in the skill directory; original text authored for Skillforge.</p>
+        
+        <p class="paths"><a href="../skills/web-quality/seo-metadata/SKILL.md">skills/web-quality/seo-metadata/SKILL.md</a></p>
+      </article>
+      <article class="card" data-category="web-quality" data-source="original" data-license="verified" data-status="active" data-search="frontend-testing choose and write a pragmatic frontend test strategy — what to cover with unit, component, integration, and end-to-end tests, how to query the ui like a user, mock the network without mocking the behavior, avoid snapshots and implementation-detail tests, and keep ci fast and deterministic. use when adding tests to a web app or reviewing a fragile frontend suite. web-quality web quality accessibility audits, performance budgets, seo metadata, and frontend test strategy for web pages and apps. original active mit verified mit license file in the skill directory; original text authored for skillforge. jamesadammein-droid (skillforge) original skill authored for skillforge; mit-licensed. https://github.com/jamesadammein-droid/skillforge-lite">
+        <div class="card-top">
+          <h3><a href="../skills/web-quality/frontend-testing/SKILL.md">frontend-testing</a></h3>
+          <div class="badges"><span class="badge source-original">original</span><span class="badge license-verified">MIT</span></div>
+        </div>
+        <p class="description">Choose and write a pragmatic frontend test strategy — what to cover with unit, component, integration, and end-to-end tests, how to query the UI like a user, mock the network without mocking the behavior, avoid snapshots and implementation-detail tests, and keep CI fast and deterministic. Use when adding tests to a web app or reviewing a fragile frontend suite.</p>
+        <p class="meta"><span><strong>Category:</strong> Web Quality</span> · <span><strong>Author:</strong> <a href="https://github.com/jamesadammein-droid/skillforge-lite" rel="noopener noreferrer">jamesadammein-droid (Skillforge)</a></span> · <span><strong>License:</strong> MIT (verified)</span></p>
+        <p class="attribution-note">Original skill authored for Skillforge; MIT-licensed.</p>
+        <p class="evidence"><strong>License evidence:</strong> MIT LICENSE file in the skill directory; original text authored for Skillforge.</p>
+        
+        <p class="paths"><a href="../skills/web-quality/frontend-testing/SKILL.md">skills/web-quality/frontend-testing/SKILL.md</a></p>
+      </article>
+      </div>
+    </section>
+    <section class="category" data-category-section="engineering">
+      <div class="category-head">
+        <div>
+          <h2>Engineering <span class="count">· 7 skills</span></h2>
+          <p>Code review, debugging, TDD, planning and execution workflows, architecture and domain modeling, Git hygiene, API design, security, migrations, and dependency upgrades.</p>
+        </div>
+        <a class="bundle-link" href="../bundles/engineering/SKILL.md">bundles/engineering/SKILL.md</a>
+      </div>
+      <div class="grid">
+      <article class="card" data-category="engineering" data-source="original" data-license="verified" data-status="active" data-search="code-review-checklist review a pull request or diff with a structured, severity-ranked checklist — correctness, edge cases, security, performance, tests, api compatibility, readability, and docs — and return actionable comments with file/line references plus a clear approve, request-changes, or comment verdict. use when reviewing code or preparing one for review. engineering engineering code review, debugging, tdd, planning and execution workflows, architecture and domain modeling, git hygiene, api design, security, migrations, and dependency upgrades. original active mit verified mit license file in the skill directory; original text authored for skillforge. jamesadammein-droid (skillforge) original skill authored for skillforge; mit-licensed. https://github.com/jamesadammein-droid/skillforge-lite">
+        <div class="card-top">
+          <h3><a href="../skills/engineering/code-review-checklist/SKILL.md">code-review-checklist</a></h3>
+          <div class="badges"><span class="badge source-original">original</span><span class="badge license-verified">MIT</span></div>
+        </div>
+        <p class="description">Review a pull request or diff with a structured, severity-ranked checklist — correctness, edge cases, security, performance, tests, API compatibility, readability, and docs — and return actionable comments with file/line references plus a clear approve, request-changes, or comment verdict. Use when reviewing code or preparing one for review.</p>
+        <p class="meta"><span><strong>Category:</strong> Engineering</span> · <span><strong>Author:</strong> <a href="https://github.com/jamesadammein-droid/skillforge-lite" rel="noopener noreferrer">jamesadammein-droid (Skillforge)</a></span> · <span><strong>License:</strong> MIT (verified)</span></p>
+        <p class="attribution-note">Original skill authored for Skillforge; MIT-licensed.</p>
+        <p class="evidence"><strong>License evidence:</strong> MIT LICENSE file in the skill directory; original text authored for Skillforge.</p>
+        
+        <p class="paths"><a href="../skills/engineering/code-review-checklist/SKILL.md">skills/engineering/code-review-checklist/SKILL.md</a></p>
+      </article>
+      <article class="card" data-category="engineering" data-source="original" data-license="verified" data-status="active" data-search="debugging-playbook debug a bug systematically instead of guessing — reproduce it, collect evidence, narrow the scope with bisection or instrumentation, form and test one hypothesis at a time, fix the root cause, add a regression test, and write a short incident note. use for failing tests, crashes, flaky behavior, performance regressions, and production issues. engineering engineering code review, debugging, tdd, planning and execution workflows, architecture and domain modeling, git hygiene, api design, security, migrations, and dependency upgrades. original active mit verified mit license file in the skill directory; original text authored for skillforge. jamesadammein-droid (skillforge) original skill authored for skillforge; mit-licensed. https://github.com/jamesadammein-droid/skillforge-lite">
+        <div class="card-top">
+          <h3><a href="../skills/engineering/debugging-playbook/SKILL.md">debugging-playbook</a></h3>
+          <div class="badges"><span class="badge source-original">original</span><span class="badge license-verified">MIT</span></div>
+        </div>
+        <p class="description">Debug a bug systematically instead of guessing — reproduce it, collect evidence, narrow the scope with bisection or instrumentation, form and test one hypothesis at a time, fix the root cause, add a regression test, and write a short incident note. Use for failing tests, crashes, flaky behavior, performance regressions, and production issues.</p>
+        <p class="meta"><span><strong>Category:</strong> Engineering</span> · <span><strong>Author:</strong> <a href="https://github.com/jamesadammein-droid/skillforge-lite" rel="noopener noreferrer">jamesadammein-droid (Skillforge)</a></span> · <span><strong>License:</strong> MIT (verified)</span></p>
+        <p class="attribution-note">Original skill authored for Skillforge; MIT-licensed.</p>
+        <p class="evidence"><strong>License evidence:</strong> MIT LICENSE file in the skill directory; original text authored for Skillforge.</p>
+        
+        <p class="paths"><a href="../skills/engineering/debugging-playbook/SKILL.md">skills/engineering/debugging-playbook/SKILL.md</a></p>
+      </article>
+      <article class="card" data-category="engineering" data-source="original" data-license="verified" data-status="active" data-search="git-hygiene keep git history clean and safe — atomic commits with clear messages, focused branches, clean diffs without secrets or generated junk, sane rebase/merge practice, safe force-push rules, and recovery with reflog. use when committing, preparing a pr branch, cleaning up history before review, or untangling a messy repository state. engineering engineering code review, debugging, tdd, planning and execution workflows, architecture and domain modeling, git hygiene, api design, security, migrations, and dependency upgrades. original active mit verified mit license file in the skill directory; original text authored for skillforge. jamesadammein-droid (skillforge) original skill authored for skillforge; mit-licensed. https://github.com/jamesadammein-droid/skillforge-lite">
+        <div class="card-top">
+          <h3><a href="../skills/engineering/git-hygiene/SKILL.md">git-hygiene</a></h3>
+          <div class="badges"><span class="badge source-original">original</span><span class="badge license-verified">MIT</span></div>
+        </div>
+        <p class="description">Keep Git history clean and safe — atomic commits with clear messages, focused branches, clean diffs without secrets or generated junk, sane rebase/merge practice, safe force-push rules, and recovery with reflog. Use when committing, preparing a PR branch, cleaning up history before review, or untangling a messy repository state.</p>
+        <p class="meta"><span><strong>Category:</strong> Engineering</span> · <span><strong>Author:</strong> <a href="https://github.com/jamesadammein-droid/skillforge-lite" rel="noopener noreferrer">jamesadammein-droid (Skillforge)</a></span> · <span><strong>License:</strong> MIT (verified)</span></p>
+        <p class="attribution-note">Original skill authored for Skillforge; MIT-licensed.</p>
+        <p class="evidence"><strong>License evidence:</strong> MIT LICENSE file in the skill directory; original text authored for Skillforge.</p>
+        
+        <p class="paths"><a href="../skills/engineering/git-hygiene/SKILL.md">skills/engineering/git-hygiene/SKILL.md</a></p>
+      </article>
+      <article class="card" data-category="engineering" data-source="original" data-license="verified" data-status="active" data-search="api-design-review review an http or rpc api design before implementation or release — resources and naming, methods and status codes, idempotency, pagination, filtering, error shapes, versioning, compatibility, auth scoping, rate limits, observability, and documentation. use when designing endpoints, reviewing an openapi diff, or auditing an existing api surface. engineering engineering code review, debugging, tdd, planning and execution workflows, architecture and domain modeling, git hygiene, api design, security, migrations, and dependency upgrades. original active mit verified mit license file in the skill directory; original text authored for skillforge. jamesadammein-droid (skillforge) original skill authored for skillforge; mit-licensed. https://github.com/jamesadammein-droid/skillforge-lite">
+        <div class="card-top">
+          <h3><a href="../skills/engineering/api-design-review/SKILL.md">api-design-review</a></h3>
+          <div class="badges"><span class="badge source-original">original</span><span class="badge license-verified">MIT</span></div>
+        </div>
+        <p class="description">Review an HTTP or RPC API design before implementation or release — resources and naming, methods and status codes, idempotency, pagination, filtering, error shapes, versioning, compatibility, auth scoping, rate limits, observability, and documentation. Use when designing endpoints, reviewing an OpenAPI diff, or auditing an existing API surface.</p>
+        <p class="meta"><span><strong>Category:</strong> Engineering</span> · <span><strong>Author:</strong> <a href="https://github.com/jamesadammein-droid/skillforge-lite" rel="noopener noreferrer">jamesadammein-droid (Skillforge)</a></span> · <span><strong>License:</strong> MIT (verified)</span></p>
+        <p class="attribution-note">Original skill authored for Skillforge; MIT-licensed.</p>
+        <p class="evidence"><strong>License evidence:</strong> MIT LICENSE file in the skill directory; original text authored for Skillforge.</p>
+        
+        <p class="paths"><a href="../skills/engineering/api-design-review/SKILL.md">skills/engineering/api-design-review/SKILL.md</a></p>
+      </article>
+      <article class="card" data-category="engineering" data-source="original" data-license="verified" data-status="active" data-search="security-basics-review perform a defensive, code-level security review of a change — secrets handling, authentication and authorization, input validation and injection, output encoding, ssrf, file uploads, session and cookie settings, cors/csrf, sensitive data in logs, dependency and supply-chain risks, and safe error responses. use when reviewing code that touches auth, user data, payments, uploads, external requests, or infrastructure config. engineering engineering code review, debugging, tdd, planning and execution workflows, architecture and domain modeling, git hygiene, api design, security, migrations, and dependency upgrades. original active mit verified mit license file in the skill directory; original text authored for skillforge. jamesadammein-droid (skillforge) original skill authored for skillforge; mit-licensed. https://github.com/jamesadammein-droid/skillforge-lite">
+        <div class="card-top">
+          <h3><a href="../skills/engineering/security-basics-review/SKILL.md">security-basics-review</a></h3>
+          <div class="badges"><span class="badge source-original">original</span><span class="badge license-verified">MIT</span></div>
+        </div>
+        <p class="description">Perform a defensive, code-level security review of a change — secrets handling, authentication and authorization, input validation and injection, output encoding, SSRF, file uploads, session and cookie settings, CORS/CSRF, sensitive data in logs, dependency and supply-chain risks, and safe error responses. Use when reviewing code that touches auth, user data, payments, uploads, external requests, or infrastructure config.</p>
+        <p class="meta"><span><strong>Category:</strong> Engineering</span> · <span><strong>Author:</strong> <a href="https://github.com/jamesadammein-droid/skillforge-lite" rel="noopener noreferrer">jamesadammein-droid (Skillforge)</a></span> · <span><strong>License:</strong> MIT (verified)</span></p>
+        <p class="attribution-note">Original skill authored for Skillforge; MIT-licensed.</p>
+        <p class="evidence"><strong>License evidence:</strong> MIT LICENSE file in the skill directory; original text authored for Skillforge.</p>
+        
+        <p class="paths"><a href="../skills/engineering/security-basics-review/SKILL.md">skills/engineering/security-basics-review/SKILL.md</a></p>
+      </article>
+      <article class="card" data-category="engineering" data-source="original" data-license="verified" data-status="active" data-search="db-migration-safety plan, write, and review safe database schema and data migrations for production — expand/migrate/contract sequencing, lock-aware ddl, batched resumable backfills, indexes built concurrently, constraint and not null rollouts, rollback and recovery plans, validation queries, and app-deploy ordering. use when changing tables, columns, indexes, constraints, or backfilling data on a live database. engineering engineering code review, debugging, tdd, planning and execution workflows, architecture and domain modeling, git hygiene, api design, security, migrations, and dependency upgrades. original active mit verified mit license file in the skill directory; original text authored for skillforge. jamesadammein-droid (skillforge) original skill authored for skillforge; mit-licensed. https://github.com/jamesadammein-droid/skillforge-lite">
+        <div class="card-top">
+          <h3><a href="../skills/engineering/db-migration-safety/SKILL.md">db-migration-safety</a></h3>
+          <div class="badges"><span class="badge source-original">original</span><span class="badge license-verified">MIT</span></div>
+        </div>
+        <p class="description">Plan, write, and review safe database schema and data migrations for production — expand/migrate/contract sequencing, lock-aware DDL, batched resumable backfills, indexes built concurrently, constraint and NOT NULL rollouts, rollback and recovery plans, validation queries, and app-deploy ordering. Use when changing tables, columns, indexes, constraints, or backfilling data on a live database.</p>
+        <p class="meta"><span><strong>Category:</strong> Engineering</span> · <span><strong>Author:</strong> <a href="https://github.com/jamesadammein-droid/skillforge-lite" rel="noopener noreferrer">jamesadammein-droid (Skillforge)</a></span> · <span><strong>License:</strong> MIT (verified)</span></p>
+        <p class="attribution-note">Original skill authored for Skillforge; MIT-licensed.</p>
+        <p class="evidence"><strong>License evidence:</strong> MIT LICENSE file in the skill directory; original text authored for Skillforge.</p>
+        
+        <p class="paths"><a href="../skills/engineering/db-migration-safety/SKILL.md">skills/engineering/db-migration-safety/SKILL.md</a></p>
+      </article>
+      <article class="card" data-category="engineering" data-source="original" data-license="verified" data-status="active" data-search="dependency-upgrade upgrade project dependencies safely — read release notes and breaking changes, update one major at a time, regenerate lockfiles, run tests and builds, apply codemods, resolve peer and transitive conflicts, watch for supply-chain red flags, and keep an easy rollback path. use when bumping packages, responding to security advisories, or clearing deprecated dependencies. engineering engineering code review, debugging, tdd, planning and execution workflows, architecture and domain modeling, git hygiene, api design, security, migrations, and dependency upgrades. original active mit verified mit license file in the skill directory; original text authored for skillforge. jamesadammein-droid (skillforge) original skill authored for skillforge; mit-licensed. https://github.com/jamesadammein-droid/skillforge-lite">
+        <div class="card-top">
+          <h3><a href="../skills/engineering/dependency-upgrade/SKILL.md">dependency-upgrade</a></h3>
+          <div class="badges"><span class="badge source-original">original</span><span class="badge license-verified">MIT</span></div>
+        </div>
+        <p class="description">Upgrade project dependencies safely — read release notes and breaking changes, update one major at a time, regenerate lockfiles, run tests and builds, apply codemods, resolve peer and transitive conflicts, watch for supply-chain red flags, and keep an easy rollback path. Use when bumping packages, responding to security advisories, or clearing deprecated dependencies.</p>
+        <p class="meta"><span><strong>Category:</strong> Engineering</span> · <span><strong>Author:</strong> <a href="https://github.com/jamesadammein-droid/skillforge-lite" rel="noopener noreferrer">jamesadammein-droid (Skillforge)</a></span> · <span><strong>License:</strong> MIT (verified)</span></p>
+        <p class="attribution-note">Original skill authored for Skillforge; MIT-licensed.</p>
+        <p class="evidence"><strong>License evidence:</strong> MIT LICENSE file in the skill directory; original text authored for Skillforge.</p>
+        
+        <p class="paths"><a href="../skills/engineering/dependency-upgrade/SKILL.md">skills/engineering/dependency-upgrade/SKILL.md</a></p>
+      </article>
+      </div>
+    </section>
+    <section class="category" data-category-section="writing">
+      <div class="category-head">
+        <div>
+          <h2>Writing <span class="count">· 3 skills</span></h2>
+          <p>Technical documentation, project READMEs, interface microcopy, agent-facing docs, handoff notes, and explanations.</p>
+        </div>
+        <a class="bundle-link" href="../bundles/writing/SKILL.md">bundles/writing/SKILL.md</a>
+      </div>
+      <div class="grid">
+      <article class="card" data-category="writing" data-source="original" data-license="verified" data-status="active" data-search="technical-writing write and edit clear technical documentation — tutorials, how-to guides, reference pages, explanations, runbooks, and release notes. use when producing or revising docs: reader-first structure, task-oriented steps, runnable examples, consistent terminology, active voice, and accessible formatting, with a final editing pass. writing writing technical documentation, project readmes, interface microcopy, agent-facing docs, handoff notes, and explanations. original active mit verified mit license file in the skill directory; original text authored for skillforge. jamesadammein-droid (skillforge) original skill authored for skillforge; mit-licensed. https://github.com/jamesadammein-droid/skillforge-lite">
+        <div class="card-top">
+          <h3><a href="../skills/writing/technical-writing/SKILL.md">technical-writing</a></h3>
+          <div class="badges"><span class="badge source-original">original</span><span class="badge license-verified">MIT</span></div>
+        </div>
+        <p class="description">Write and edit clear technical documentation — tutorials, how-to guides, reference pages, explanations, runbooks, and release notes. Use when producing or revising docs: reader-first structure, task-oriented steps, runnable examples, consistent terminology, active voice, and accessible formatting, with a final editing pass.</p>
+        <p class="meta"><span><strong>Category:</strong> Writing</span> · <span><strong>Author:</strong> <a href="https://github.com/jamesadammein-droid/skillforge-lite" rel="noopener noreferrer">jamesadammein-droid (Skillforge)</a></span> · <span><strong>License:</strong> MIT (verified)</span></p>
+        <p class="attribution-note">Original skill authored for Skillforge; MIT-licensed.</p>
+        <p class="evidence"><strong>License evidence:</strong> MIT LICENSE file in the skill directory; original text authored for Skillforge.</p>
+        
+        <p class="paths"><a href="../skills/writing/technical-writing/SKILL.md">skills/writing/technical-writing/SKILL.md</a></p>
+      </article>
+      <article class="card" data-category="writing" data-source="original" data-license="verified" data-status="active" data-search="readme-craft write or rewrite a project readme that gets someone from zero to a working first result — a specific one-line promise, verified quickstart, install and configuration reference, usage examples, troubleshooting, contributing, and license. use when creating a readme for a new project or fixing a stale, bloated, or vague one. writing writing technical documentation, project readmes, interface microcopy, agent-facing docs, handoff notes, and explanations. original active mit verified mit license file in the skill directory; original text authored for skillforge. jamesadammein-droid (skillforge) original skill authored for skillforge; mit-licensed. https://github.com/jamesadammein-droid/skillforge-lite">
+        <div class="card-top">
+          <h3><a href="../skills/writing/readme-craft/SKILL.md">readme-craft</a></h3>
+          <div class="badges"><span class="badge source-original">original</span><span class="badge license-verified">MIT</span></div>
+        </div>
+        <p class="description">Write or rewrite a project README that gets someone from zero to a working first result — a specific one-line promise, verified quickstart, install and configuration reference, usage examples, troubleshooting, contributing, and license. Use when creating a README for a new project or fixing a stale, bloated, or vague one.</p>
+        <p class="meta"><span><strong>Category:</strong> Writing</span> · <span><strong>Author:</strong> <a href="https://github.com/jamesadammein-droid/skillforge-lite" rel="noopener noreferrer">jamesadammein-droid (Skillforge)</a></span> · <span><strong>License:</strong> MIT (verified)</span></p>
+        <p class="attribution-note">Original skill authored for Skillforge; MIT-licensed.</p>
+        <p class="evidence"><strong>License evidence:</strong> MIT LICENSE file in the skill directory; original text authored for Skillforge.</p>
+        
+        <p class="paths"><a href="../skills/writing/readme-craft/SKILL.md">skills/writing/readme-craft/SKILL.md</a></p>
+      </article>
+      <article class="card" data-category="writing" data-source="original" data-license="verified" data-status="active" data-search="ux-microcopy write clear, human interface copy — buttons, labels, navigation, empty states, error messages, confirmations, onboarding, notifications, and form hints. use when naming controls, rewriting confusing ui text, improving error recovery, or making an interface&#x27;s voice consistent across a flow. writing writing technical documentation, project readmes, interface microcopy, agent-facing docs, handoff notes, and explanations. original active mit verified mit license file in the skill directory; original text authored for skillforge. jamesadammein-droid (skillforge) original skill authored for skillforge; mit-licensed. https://github.com/jamesadammein-droid/skillforge-lite">
+        <div class="card-top">
+          <h3><a href="../skills/writing/ux-microcopy/SKILL.md">ux-microcopy</a></h3>
+          <div class="badges"><span class="badge source-original">original</span><span class="badge license-verified">MIT</span></div>
+        </div>
+        <p class="description">Write clear, human interface copy — buttons, labels, navigation, empty states, error messages, confirmations, onboarding, notifications, and form hints. Use when naming controls, rewriting confusing UI text, improving error recovery, or making an interface&#x27;s voice consistent across a flow.</p>
+        <p class="meta"><span><strong>Category:</strong> Writing</span> · <span><strong>Author:</strong> <a href="https://github.com/jamesadammein-droid/skillforge-lite" rel="noopener noreferrer">jamesadammein-droid (Skillforge)</a></span> · <span><strong>License:</strong> MIT (verified)</span></p>
+        <p class="attribution-note">Original skill authored for Skillforge; MIT-licensed.</p>
+        <p class="evidence"><strong>License evidence:</strong> MIT LICENSE file in the skill directory; original text authored for Skillforge.</p>
+        
+        <p class="paths"><a href="../skills/writing/ux-microcopy/SKILL.md">skills/writing/ux-microcopy/SKILL.md</a></p>
+      </article>
+      </div>
+    </section>
+    <section class="category" data-category-section="product">
+      <div class="category-head">
+        <div>
+          <h2>Product <span class="count">· 2 skills</span></h2>
+          <p>Specs, requirements, acceptance criteria, relentless plan grilling, questionnaires, and issue triage.</p>
+        </div>
+        <a class="bundle-link" href="../bundles/product/SKILL.md">bundles/product/SKILL.md</a>
+      </div>
+      <div class="grid">
+      <article class="card" data-category="product" data-source="original" data-license="verified" data-status="active" data-search="spec-writing write a right-sized product or feature spec (one-pager, prd, or technical design brief) — problem and evidence, goals and non-goals, users, requirements, edge cases, acceptance criteria, metrics, rollout, risks, and open questions. use when turning an idea or request into a shared, testable plan before implementation. product product specs, requirements, acceptance criteria, relentless plan grilling, questionnaires, and issue triage. original active mit verified mit license file in the skill directory; original text authored for skillforge. jamesadammein-droid (skillforge) original skill authored for skillforge; mit-licensed. https://github.com/jamesadammein-droid/skillforge-lite">
+        <div class="card-top">
+          <h3><a href="../skills/product/spec-writing/SKILL.md">spec-writing</a></h3>
+          <div class="badges"><span class="badge source-original">original</span><span class="badge license-verified">MIT</span></div>
+        </div>
+        <p class="description">Write a right-sized product or feature spec (one-pager, PRD, or technical design brief) — problem and evidence, goals and non-goals, users, requirements, edge cases, acceptance criteria, metrics, rollout, risks, and open questions. Use when turning an idea or request into a shared, testable plan before implementation.</p>
+        <p class="meta"><span><strong>Category:</strong> Product</span> · <span><strong>Author:</strong> <a href="https://github.com/jamesadammein-droid/skillforge-lite" rel="noopener noreferrer">jamesadammein-droid (Skillforge)</a></span> · <span><strong>License:</strong> MIT (verified)</span></p>
+        <p class="attribution-note">Original skill authored for Skillforge; MIT-licensed.</p>
+        <p class="evidence"><strong>License evidence:</strong> MIT LICENSE file in the skill directory; original text authored for Skillforge.</p>
+        
+        <p class="paths"><a href="../skills/product/spec-writing/SKILL.md">skills/product/spec-writing/SKILL.md</a></p>
+      </article>
+      <article class="card" data-category="product" data-source="original" data-license="verified" data-status="active" data-search="issue-triage triage bug reports, feature requests, and incoming issues — reproduce and gather evidence, separate severity from priority, classify and deduplicate, split oversized reports, write clear acceptance criteria, route security or sensitive reports privately, and leave a concise decision record. use when processing an issue tracker queue or deciding what to do with a report next. product product specs, requirements, acceptance criteria, relentless plan grilling, questionnaires, and issue triage. original active mit verified mit license file in the skill directory; original text authored for skillforge. jamesadammein-droid (skillforge) original skill authored for skillforge; mit-licensed. https://github.com/jamesadammein-droid/skillforge-lite">
+        <div class="card-top">
+          <h3><a href="../skills/product/issue-triage/SKILL.md">issue-triage</a></h3>
+          <div class="badges"><span class="badge source-original">original</span><span class="badge license-verified">MIT</span></div>
+        </div>
+        <p class="description">Triage bug reports, feature requests, and incoming issues — reproduce and gather evidence, separate severity from priority, classify and deduplicate, split oversized reports, write clear acceptance criteria, route security or sensitive reports privately, and leave a concise decision record. Use when processing an issue tracker queue or deciding what to do with a report next.</p>
+        <p class="meta"><span><strong>Category:</strong> Product</span> · <span><strong>Author:</strong> <a href="https://github.com/jamesadammein-droid/skillforge-lite" rel="noopener noreferrer">jamesadammein-droid (Skillforge)</a></span> · <span><strong>License:</strong> MIT (verified)</span></p>
+        <p class="attribution-note">Original skill authored for Skillforge; MIT-licensed.</p>
+        <p class="evidence"><strong>License evidence:</strong> MIT LICENSE file in the skill directory; original text authored for Skillforge.</p>
+        
+        <p class="paths"><a href="../skills/product/issue-triage/SKILL.md">skills/product/issue-triage/SKILL.md</a></p>
+      </article>
+      </div>
+    </section>
+    </main>
+
+    <footer>
+      Generated from <code>catalog.json</code> by <code>tools/build_catalog_page.py</code> — do not edit by hand.
+      License facts live in <code>catalog.json</code>; unverified third-party skills must not be redistributed as MIT.
+      This page makes no network requests.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+      var sections = Array.prototype.slice.call(document.querySelectorAll('.category'));
+      var search = document.getElementById('search');
+      var category = document.getElementById('category-filter');
+      var source = document.getElementById('source-filter');
+      var license = document.getElementById('license-filter');
+      var reset = document.getElementById('reset');
+      var count = document.getElementById('result-count');
+      var total = cards.length;
+
+      function apply() {
+        var tokens = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        var visible = 0;
+        cards.forEach(function (card) {
+          var haystack = card.getAttribute('data-search') || '';
+          var match = tokens.every(function (token) {
+            return haystack.indexOf(token) !== -1;
+          });
+          if (category.value && card.getAttribute('data-category') !== category.value) { match = false; }
+          if (source.value && card.getAttribute('data-source') !== source.value) { match = false; }
+          if (license.value && card.getAttribute('data-license') !== license.value) { match = false; }
+          card.hidden = !match;
+          if (match) { visible += 1; }
+        });
+        sections.forEach(function (section) {
+          var shown = section.querySelector('.card:not([hidden])');
+          section.hidden = !shown;
+        });
+        count.textContent = 'Showing ' + visible + ' of ' + total + ' skills';
+      }
+
+      [search, category, source, license].forEach(function (element) {
+        element.addEventListener('input', apply);
+        element.addEventListener('change', apply);
+      });
+      reset.addEventListener('click', function () {
+        search.value = '';
+        category.value = '';
+        source.value = '';
+        license.value = '';
+        apply();
+        search.focus();
+      });
+      apply();
+    })();
+  </script>
+</body>
+</html>

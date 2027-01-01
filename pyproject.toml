@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skillforge-lite"
+version = "0.1.0"
+description = "Public, MIT-only distilled edition of Skillforge: 16 original agent skills with a router, bundles, catalog, validator, and tests."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "jamesadammein-droid" }]
+keywords = ["agent-skills", "skills", "catalog", "validator", "router"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.scripts]
+skillforge-validate = "tools.validate_skills:main"
+skillforge-find = "tools.find_skill:main"
+skillforge-install = "tools.install_skill:main"
+skillforge-catalog-page = "tools.build_catalog_page:main"
+
+[tool.setuptools]
+packages = ["tools"]
